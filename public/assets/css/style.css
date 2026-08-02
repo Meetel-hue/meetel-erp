@@ -1,0 +1,82 @@
+:root {
+    --app-primary: #0d6efd;
+    --app-sidebar-width: 220px;
+}
+
+body {
+    background-color: #f4f6f9;
+}
+
+.app-navbar {
+    background-color: #1b2a4a;
+}
+
+.app-body {
+    display: flex;
+    min-height: calc(100vh - 56px);
+}
+
+.app-sidebar {
+    width: var(--app-sidebar-width);
+    background-color: #fff;
+    border-right: 1px solid #e5e7eb;
+    flex-shrink: 0;
+}
+
+.app-sidebar .nav-link {
+    color: #374151;
+    border-radius: 6px;
+    padding: 0.55rem 0.75rem;
+    margin-bottom: 2px;
+}
+
+.app-sidebar .nav-link i {
+    width: 20px;
+    text-align: center;
+    margin-right: 6px;
+}
+
+.app-sidebar .nav-link.active,
+.app-sidebar .nav-link:hover {
+    background-color: #eef2ff;
+    color: var(--app-primary);
+}
+
+.app-content {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.stat-card i {
+    font-size: 1.4rem;
+}
+
+.guest-body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1b2a4a, #0d6efd);
+}
+
+.login-card {
+    border: none;
+    border-radius: 12px;
+}
+
+@media (max-width: 991.98px) {
+    .app-sidebar {
+        position: fixed;
+        top: 56px;
+        left: -240px;
+        bottom: 0;
+        z-index: 1030;
+        transition: left 0.2s ease-in-out;
+        overflow-y: auto;
+    }
+    .app-sidebar.open {
+        left: 0;
+    }
+}
+
+@media print {
+    .app-navbar, .app-sidebar, .btn, form { display: none !important; }
+    .app-content { width: 100% !important; }
+}
